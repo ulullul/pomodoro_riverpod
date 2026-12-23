@@ -1,3 +1,4 @@
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pomodorro/shared/const/pomodoro_state.dart';
@@ -32,10 +33,6 @@ ProviderContainer createContainer({
 
 const defaultDelay = Duration(seconds: 3);
 
-Future<void> wait() {
-  return Future.delayed(defaultDelay);
-}
-
 void main() {
   test('Pomodoro states switching works correctly', () async {
     SharedPreferences.setMockInitialValues({
@@ -43,54 +40,56 @@ void main() {
     });
     final prefsInstance = await SharedPreferences.getInstance();
 
-    final container = createContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefsInstance)],
-    );
+    fakeAsync((async) {
+      final container = createContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefsInstance)],
+      );
 
-    final pomodoroNotifier = container.read(timerNotifierProvider.notifier);
-    final appState = container.listen(pomodoroStateNotifierProvider, (_, _) {});
+      final pomodoroNotifier = container.read(timerNotifierProvider.notifier);
+      final appState = container.listen(
+        pomodoroStateNotifierProvider,
+        (_, _) {},
+      );
 
-    // Initial state
-    expect(appState.read(), PomodoroState.pomodoro);
+      void runRound() {
+        pomodoroNotifier.toggleTimer();
+        async.elapse(defaultDelay);
+      }
 
-    // 1st pomodoro
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.shortBreak);
+      // Initial state
+      expect(appState.read(), PomodoroState.pomodoro);
 
-    // 1st short break
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.pomodoro);
+      // 1st pomodoro
+      runRound();
+      expect(appState.read(), PomodoroState.shortBreak);
 
-    // 2nd pomodoro
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.shortBreak);
+      // 1st short break
+      runRound();
+      expect(appState.read(), PomodoroState.pomodoro);
 
-    // 2nd short break
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.pomodoro);
+      // 2nd pomodoro
+      runRound();
+      expect(appState.read(), PomodoroState.shortBreak);
 
-    // 3rd pomodoro
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.shortBreak);
+      // 2nd short break
+      runRound();
+      expect(appState.read(), PomodoroState.pomodoro);
 
-    // 3rd short break
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.pomodoro);
+      // 3rd pomodoro
+      runRound();
+      expect(appState.read(), PomodoroState.shortBreak);
 
-    // 4th pomodoro
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.longBreak);
+      // 3rd short break
+      runRound();
+      expect(appState.read(), PomodoroState.pomodoro);
 
-    // Long break
-    pomodoroNotifier.toggleTimer();
-    await wait();
-    expect(appState.read(), PomodoroState.pomodoro);
+      // 4th pomodoro
+      runRound();
+      expect(appState.read(), PomodoroState.longBreak);
+
+      // Long break
+      runRound();
+      expect(appState.read(), PomodoroState.pomodoro);
+    });
   });
 }
