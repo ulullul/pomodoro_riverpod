@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "installations": {
+    "claude": {
+      "package:patrol": {
+        "skills": [
+          {
+            "name": "patrol-test-architecture",
+            "installedAt": "2026-12-24T14:41:17.579757Z",
+            "isInstalled": false,
+            "path": "skills/patrol-test-architecture"
+          },
+          {
+            "name": "patrol-write-test",
+            "installedAt": "2026-12-24T14:41:17.584207Z",
+            "contentHash": "UmLDn+FDBmlw5XuM15crVg==",
+            "path": "skills/patrol-write-test"
+          },
+          {
+            "name": "patrol-migrate-from-maestro",
+            "installedAt": "2026-12-24T14:41:17.584210Z",
+            "isInstalled": false,
+            "path": "skills/patrol-migrate-from-maestro"
+          },
+          {
+            "name": "patrol-setup",
+            "installedAt": "2026-12-24T14:41:17.588440Z",
+            "contentHash": "/2f9vPzxHOCmS0l8xmFnbg==",
+            "path": "skills/patrol-setup"
+          }
+        ]
+      }
+    }
+  }
+}
