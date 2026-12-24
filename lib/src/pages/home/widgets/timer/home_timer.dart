@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pomodorro/shared/const/app_keys.dart';
 import 'package:pomodorro/shared/extensions/context_extension.dart';
 import 'package:pomodorro/shared/theme/theme.dart';
 import 'package:pomodorro/src/pages/home/providers/formatted_timer_provider.dart';
@@ -22,6 +23,7 @@ class HomeTimer extends ConsumerWidget {
       color: Colors.transparent,
       shape: const CircleBorder(),
       child: InkWell(
+        key: AppKeys.homeTimerButton,
         customBorder: const CircleBorder(),
         onTap: () => ref.read(timerNotifierProvider.notifier).toggleTimer(),
         child: Stack(
@@ -39,6 +41,7 @@ class HomeTimer extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
+                  key: AppKeys.homeTimerTime,
                   formattedTime,
                   style: TextStyle(
                     fontFamily: theme.appFontFamily.name,
