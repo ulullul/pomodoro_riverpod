@@ -12,14 +12,7 @@ void main() {
     await $('START').waitUntilVisible();
     final initial = secondsOnScreen($);
 
-    await $('START').tap();
-    // Asked on the first start only, the permission may be granted already.
-    if (await $.platform.mobile.isPermissionDialogVisible(
-      timeout: const Duration(seconds: 3),
-    )) {
-      await $.platform.mobile.grantPermissionWhenInUse();
-    }
-    await $('PAUSE').waitUntilVisible();
+    await startTimer($);
     await waitUntilTimeIsBelow($, initial);
     await waitUntilTimeIsBelow($, secondsOnScreen($));
 

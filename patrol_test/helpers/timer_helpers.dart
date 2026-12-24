@@ -21,3 +21,15 @@ Future<void> waitUntilTimeIsBelow(
     await $.pump(const Duration(milliseconds: 100));
   }
 }
+
+/// Taps the start button and grants the notification permission if the system
+/// asks for it. It asks on the first start only.
+Future<void> startTimer(PatrolIntegrationTester $) async {
+  await $('START').tap();
+  if (await $.platform.mobile.isPermissionDialogVisible(
+    timeout: const Duration(seconds: 3),
+  )) {
+    await $.platform.mobile.grantPermissionWhenInUse();
+  }
+  await $('PAUSE').waitUntilVisible();
+}
