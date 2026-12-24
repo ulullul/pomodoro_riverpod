@@ -4,13 +4,15 @@ import 'package:patrol/patrol.dart';
 import 'package:pomodorro/bootstrap.dart';
 import 'package:pomodorro/shared/const/app_keys.dart';
 
+import 'helpers/seconds_left.dart';
+
 void main() {
   patrolTest('Timer counts down, stands still on pause and resumes', ($) async {
     const pauseDuration = Duration(seconds: 5);
 
     await bootstrap();
     await $(AppKeys.homeTimerTime).waitUntilVisible();
-    final initial = _secondsLeft($);
+    final initial = secondsLeft($);
 
     // Start. The first start asks for the notification permission.
     await $(AppKeys.homeTimerButton).tap();
@@ -18,19 +20,19 @@ void main() {
       await $.platform.mobile.grantPermissionWhenInUse();
     }
     await $.pump(const Duration(seconds: 3));
-    final running = _secondsLeft($);
+    final running = secondsLeft($);
 
     // Pause.
     await $(AppKeys.homeTimerButton).tap();
-    final pauseStart = _secondsLeft($);
+    final pauseStart = secondsLeft($);
     await $.pump(pauseDuration);
-    final pauseEnd = _secondsLeft($);
+    final pauseEnd = secondsLeft($);
 
     // Resume.
     await $(AppKeys.homeTimerButton).tap();
-    final resumed = _secondsLeft($);
+    final resumed = secondsLeft($);
     await $.pump(const Duration(seconds: 3));
-    final runningAgain = _secondsLeft($);
+    final runningAgain = secondsLeft($);
 
     expect(running, lessThan(initial), reason: 'counts down after start');
     expect(pauseEnd, pauseStart, reason: 'stands still on pause');
@@ -45,12 +47,4 @@ void main() {
       reason: 'counts down after resume',
     );
   });
-}
-
-/// The time shown on the screen as `mm:ss`, in seconds.
-int _secondsLeft(PatrolIntegrationTester $) {
-  final [minutes, seconds] = $(
-    AppKeys.homeTimerTime,
-  ).text!.split(':').map(int.parse).toList();
-  return minutes * 60 + seconds;
 }
