@@ -1,6 +1,7 @@
 import 'package:defer_pointer/defer_pointer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pomodorro/shared/const/app_keys.dart';
 import 'package:pomodorro/shared/extensions/context_extension.dart';
 import 'package:pomodorro/shared/theme/theme.dart';
 import 'package:pomodorro/shared/widgets/app_button.dart';
@@ -135,7 +136,12 @@ class _SettingsDialogState extends ConsumerState<SettingsDialog> {
                 left: 0,
                 right: 0,
                 child: Center(
-                  child: DeferPointer(child: AppButton(onPressed: onApply)),
+                  child: DeferPointer(
+                    child: AppButton(
+                      key: AppKeys.settingsApplyButton,
+                      onPressed: onApply,
+                    ),
+                  ),
                 ),
               ),
             ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pomodorro/shared/const/app_keys.dart';
 import 'package:pomodorro/shared/extensions/context_extension.dart';
 import 'package:pomodorro/shared/extensions/int_extension.dart';
 import 'package:pomodorro/src/data/models/timer_settings.dart';
@@ -64,6 +65,7 @@ class _FieldsMobileLayout extends StatelessWidget {
     return Column(
       children: [
         TimeSectionItem(
+          key: AppKeys.settingsPomodoroInput,
           title: 'pomodoro',
           initialValue: timerSettings.pomodoro,
           onTimeChanged: (value) => onPomodoroSelected(value.toSeconds),
@@ -104,6 +106,7 @@ class _FieldsTabletLayout extends StatelessWidget {
       children: [
         Expanded(
           child: TimeSectionItem(
+            key: AppKeys.settingsPomodoroInput,
             title: 'pomodoro',
             initialValue: timerSettings.pomodoro,
             onTimeChanged: (value) => onPomodoroSelected(value.toSeconds),

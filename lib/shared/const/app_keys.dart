@@ -5,4 +5,7 @@ class AppKeys {
   const AppKeys._();
   static const homeTimerButton = Key('homeTimerButton');
   static const homeTimerTime = Key('homeTimerTime');
+  static const settingsApplyButton = Key('settingsApplyButton');
+  static const settingsButton = Key('settingsButton');
+  static const settingsPomodoroInput = Key('settingsPomodoroInput');
 }

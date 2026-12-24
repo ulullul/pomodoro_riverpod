@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pomodorro/shared/const/app_keys.dart';
 import 'package:pomodorro/shared/theme/theme.dart';
 import 'package:pomodorro/src/pages/settings/settings_dialog.dart';
 
@@ -8,6 +9,7 @@ class SettingsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
+      key: AppKeys.settingsButton,
       onPressed: () {
         showDialog(
           context: context,
